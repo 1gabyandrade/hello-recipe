@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello, Recipe! — Spaghetti alla Carbonara</title>
+
+  <style>
+    /* Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap');
+
+    :root{
+      /* Palette */
+      --bg: #FBF3E8;
+      --title: #3A2E2A;
+      --muted: #7A6A64;
+      --section: #4A3B36;
+      --text: #5A4C47;
+      --terracotta: #C96B4B;
+
+      --card: #ffffff;
+      --border: rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .page{
+      min-height: 100vh;
+      padding: 28px 18px 64px;
+      position: relative;
+    }
+
+    .logo{
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--title);
+      user-select: none;
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 0;
+      padding-top: 86px;
+      padding-left: clamp(64px, 12vw, 180px);
+      padding-right: 12px;
+    }
+
+    header{
+      text-align: left;
+      padding: 18px 0 10px;
+    }
+
+    h1{
+      margin: 0;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(34px, 4.5vw, 64px);
+      letter-spacing: -0.02em;
+      color: var(--title);
+    }
+
+    .subtitle{
+      margin: 10px 0 18px;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    figure{
+      margin: 0;
+      max-width: 860px;
+      padding: 6px 0 0;
+    }
+
+    .recipe-image{
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    figcaption{
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .content{
+      max-width: 860px;
+      margin: 22px 0 0;
+    }
+
+    .servings{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 26px;
+      font-size: 18px;
+    }
+
+    label{
+      font-weight: 500;
+      color: var(--section);
+    }
+
+    select{
+      font: inherit;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--terracotta);
+      background: var(--card);
+      color: var(--text);
+      min-width: 110px;
+      outline: none;
+    }
+
+    select:hover{
+      border-color: var(--terracotta);
+      background: rgba(201, 107, 75, 0.08);
+    }
+
+    select:focus{
+      border-color: var(--terracotta);
+      background: rgba(201, 107, 75, 0.10);
+      box-shadow: 0 0 0 3px rgba(201, 107, 75, 0.22);
+    }
+
+    h2{
+      margin: 28px 0 12px;
+      font-family: inherit;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--section);
+    }
+
+    ul, ol{
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li{
+      margin: 8px 0;
+    }
+
+    @media (max-width: 520px){
+      .logo{ font-size: 18px; }
+      .servings{ font-size: 16px; }
+      .subtitle{ font-size: 16px; }
+
+      .container{
+        padding-left: 64px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="logo">Hello,<br>Recipe!</div>
+
+    <main class="container">
+      <header>
+        <h1>Spaghetti alla Carbonara</h1>
+        <p class="subtitle">A classic Italian recipe, made simple.</p>
+      </header>
+
+      <figure>
+        <img
+          class="recipe-image"
+          src="carbonara.jpg"
+          alt="A plate of spaghetti alla carbonara"
+        />
+        <figcaption>Photo by Rob Wicks on Unsplash</figcaption>
+      </figure>
+
+      <div class="content">
+        <div class="servings">
+          <label for="servings">Servings:</label>
+          <select id="servings" name="servings">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+
+        <section aria-labelledby="ingredients-title">
+          <h2 id="ingredients-title">Ingredients</h2>
+          <ul id="ingredients-list">
+            <li>200g spaghetti</li>
+            <li>100g guanciale (or good-quality bacon)</li>
+            <li>1 whole egg and 2 egg yolks</li>
+            <li>100g grated Pecorino Romano (Parmesan can also be used)</li>
+            <li>Black pepper to taste</li>
+            <li>Salt (for the pasta water)</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="instructions-title">
+          <h2 id="instructions-title">Instructions</h2>
+          <ol>
+            <li>Cook the guanciale until crispy and set aside.</li>
+            <li>Mix the egg, egg yolks, cheese and pepper until it forms a cream.</li>
+            <li>Cook the spaghetti in salted boiling water until al dente.</li>
+            <li>Combine the pasta with the guanciale fat and a bit of the cooking water.</li>
+            <li>Add the egg mixture, stirring well to create a creamy sauce.</li>
+            <li>Serve immediately with the crispy guanciale and extra cheese.</li>
+          </ol>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const INGREDIENTS_BY_SERVINGS = {
+      1: [
+        { label: "Spaghetti", amount: "100g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "50g" },
+        { label: "Eggs", amount: "1 whole egg and 1 egg yolk" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "50g" }
+      ],
+      2: [
+        { label: "Spaghetti", amount: "200g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "100g" },
+        { label: "Eggs", amount: "1 whole egg and 2 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "100g" }
+      ],
+      3: [
+        { label: "Spaghetti", amount: "300g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "150g" },
+        { label: "Eggs", amount: "2 whole eggs and 3 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "150g" }
+      ],
+      4: [
+        { label: "Spaghetti", amount: "400g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "200g" },
+        { label: "Eggs", amount: "2 whole eggs and 4 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "200g" }
+      ],
+      5: [
+        { label: "Spaghetti", amount: "500g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "250g" },
+        { label: "Eggs", amount: "3 whole eggs and 5 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "250g" }
+      ],
+      6: [
+        { label: "Spaghetti", amount: "600g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "300g" },
+        { label: "Eggs", amount: "3 whole eggs and 6 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "300g" }
+      ],
+      7: [
+        { label: "Spaghetti", amount: "700g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "350g" },
+        { label: "Eggs", amount: "4 whole eggs and 7 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "350g" }
+      ],
+      8: [
+        { label: "Spaghetti", amount: "800g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "400g" },
+        { label: "Eggs", amount: "4 whole eggs and 8 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "400g" }
+      ],
+      9: [
+        { label: "Spaghetti", amount: "900g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "450g" },
+        { label: "Eggs", amount: "5 whole eggs and 9 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "450g" }
+      ],
+      10: [
+        { label: "Spaghetti", amount: "1000g" },
+        { label: "Guanciale (or good-quality bacon)", amount: "500g" },
+        { label: "Eggs", amount: "5 whole eggs and 10 egg yolks" },
+        { label: "Grated Pecorino Romano (Parmesan can also be used)", amount: "500g" }
+      ]
+    };
+
+    const STATIC_INGREDIENTS = [
+      "Black pepper to taste",
+      "Salt (for the pasta water)"
+    ];
+
+    const servingsSelect = document.getElementById("servings");
+    const ingredientsList = document.getElementById("ingredients-list");
+
+    function renderIngredients(servings) {
+      const tableRow = INGREDIENTS_BY_SERVINGS[servings];
+      if (!tableRow || !ingredientsList) return;
+
+      ingredientsList.innerHTML = "";
+
+      for (const item of tableRow) {
+        const li = document.createElement("li");
+
+        if (item.label === "Eggs") {
+          li.textContent = item.amount;
+        } else {
+          li.textContent = `${item.amount} ${item.label}`;
+        }
+
+        ingredientsList.appendChild(li);
+      }
+
+      for (const text of STATIC_INGREDIENTS) {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ingredientsList.appendChild(li);
+      }
+    }
+
+    renderIngredients(Number(servingsSelect.value));
+
+    servingsSelect.addEventListener("change", (e) => {
+      renderIngredients(Number(e.target.value));
+    });
+  </script>
+</body>
+</html>
